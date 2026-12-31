@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OctoCompose - Compose on Incus, Podman or Docker</title>
-  <meta name="description" content="octoctl runs your compose.yaml on Incus, Podman or Docker, with signed charts and encrypted secrets. octohost will run many deployments from signed Git repositories.">
+  <meta name="description" content="OctoCtl runs your compose.yaml on Incus, Podman or Docker, with signed charts and encrypted secrets. OctoHost will run many deployments from signed Git repositories.">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://octocompose.dev/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="OctoCompose">
-  <meta property="og:description" content="Run your compose.yaml on your engine, or run charts from Git.">
+  <meta property="og:description" content="Run your compose.yaml on your engine, and run charts from Git.">
   <meta property="og:url" content="https://octocompose.dev/">
   <meta property="og:image" content="https://octocompose.dev/logo.png">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -20,11 +20,11 @@
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="/">OctoCompose</a>
+  <div class="bar">
+    <a class="brand" href="/"><img src="logo.svg" width="800" height="800" alt="">OctoCompose</a>
     <nav aria-label="Main">
-      <a href="#octoctl">octoctl</a>
-      <a href="#octohost">octohost</a>
+      <a href="#octoctl">OctoCtl</a>
+      <a href="#octohost">OctoHost</a>
       <a href="https://github.com/octocompose">GitHub</a>
     </nav>
   </div>
@@ -33,9 +33,9 @@
 <main>
   <section class="hero wrap">
     <div class="hero-copy">
-      <h1>Run your compose.yaml on your engine, or run charts from Git.</h1>
-      <p class="lead">octoctl works with Incus, Podman and Docker. It checks the signature on every chart and keeps your secrets encrypted. octohost will do this for many machines.</p>
-      <p class="status">Not released yet. Both tools are still being built.</p>
+      <h1>Run your compose.yaml on your engine, and run charts from Git.</h1>
+      <p class="lead">OctoCtl works with Incus, Podman and Docker. It checks the signature on every chart and keeps your secrets encrypted. OctoHost will do this for many machines.</p>
+      <p class="status">OctoCtl will be released soon. OctoHost does not exist yet.</p>
     </div>
 
     <div class="juggler">
@@ -74,28 +74,28 @@
   <section class="tool" id="octoctl">
     <div class="wrap">
       <div class="intro">
-        <h2>octoctl deploys one project</h2>
-        <p class="lead">Type the Compose commands you know: <code>up</code>, <code>logs -f</code>, <code>exec</code>, <code>down</code>. They go straight to your engine. Everything octoctl adds is a file in your project, and only <code>compose.yaml</code> is required.</p>
+        <h2>OctoCtl deploys one project</h2>
+        <p class="lead">Type the Compose commands you know: <code>up</code>, <code>logs -f</code>, <code>exec</code>, <code>down</code>. They go straight to your engine. Everything OctoCtl adds is a file in your project, and only <code>compose.yaml</code> is required.</p>
       </div>
 
       <dl class="files">
         <div><dt>compose.yaml</dt><dd>Your file. It stays a plain Compose file.</dd></div>
         <div><dt>compose.incus.yaml</dt><dd>Added on top when you run on Incus. Podman and Docker can have one too.</dd></div>
-        <div><dt>octocompose/sources/</dt><dd>The charts you use, pinned. Charts are Git repositories, and octoctl checks their SSH signatures.</dd></div>
+        <div><dt>octocompose/sources/</dt><dd>The charts you use, pinned. Charts are Git repositories, and OctoCtl checks their SSH signatures.</dd></div>
         <div><dt>octocompose/secrets/db.age</dt><dd>A secret, encrypted with age. SSH keys and hardware keys can open it.</dd></div>
         <div><dt>octocompose/targets/prod@incus/</dt><dd>What is different in production, such as its own secrets.</dd></div>
-        <div class="made"><dt>builds/</dt><dd>What octoctl hands to the engine. Read it whenever you want to know what really runs.</dd></div>
+        <div class="made"><dt>builds/</dt><dd>What OctoCtl hands to the engine. Read it whenever you want to know what really runs.</dd></div>
       </dl>
 
       <div class="starts">
         <div class="install">
-          <h3>Install octoctl</h3>
+          <h3>Install OctoCtl</h3>
           <p>The script checks the download and puts the binary in <code>~/.local/bin</code>.</p>
           <div class="snippet"><pre tabindex="0"><code>curl -sSfL https://raw.githubusercontent.com/octocompose/octoctl/main/install.sh | sh -s -- -b ~/.local/bin</code></pre></div>
         </div>
         <div>
           <h3>Use the compose.yaml you have</h3>
-          <p>Run this next to your file. octoctl finds the engine by itself.</p>
+          <p>Run this next to your file. OctoCtl finds the engine by itself.</p>
           <div class="snippet"><pre tabindex="0"><code>octoctl up -d</code></pre></div>
         </div>
         <div>
@@ -106,16 +106,16 @@ cd my-penpot &amp;&amp; octoctl up -d</code></pre></div>
         </div>
       </div>
 
-      <p class="more"><a href="https://octocompose.dev/octoctl/">Read the octoctl docs</a> or <a href="https://github.com/octocompose/charts">browse the charts</a>.</p>
+      <p class="more"><a class="button" href="https://octocompose.dev/octoctl/" aria-label="Docs for OctoCtl">Docs</a> <a class="button" href="https://github.com/octocompose/charts">Charts</a></p>
     </div>
   </section>
 
   <section class="tool" id="octohost">
     <div class="wrap">
       <div class="intro">
-        <h2>octohost will run all of them</h2>
+        <h2>OctoHost will run all of them</h2>
         <p class="lead">From one machine at home to many sites around the world. You write in Git what should run and sign it with your SSH key. Every machine checks the signature before it uses the change.</p>
-        <p class="status">octohost does not exist yet. What you see here is its spec.</p>
+        <p class="status">OctoHost does not exist yet. What you see here is its spec.</p>
       </div>
 
       <div class="host">
@@ -157,7 +157,7 @@ cd my-penpot &amp;&amp; octoctl up -d</code></pre></div>
         </div>
       </div>
 
-      <p class="more"><a href="https://octocompose.dev/octohost/">Read the octohost overview</a> or <a href="https://octocompose.dev/octohost/spec/">go through the spec</a>.</p>
+      <p class="more"><a class="button" href="https://octocompose.dev/octohost/" aria-label="Docs for OctoHost">Docs</a> <a class="button" href="https://octocompose.dev/octohost/spec/">Spec</a></p>
     </div>
   </section>
 
@@ -166,11 +166,11 @@ cd my-penpot &amp;&amp; octoctl up -d</code></pre></div>
       <h2>Which one do you need?</h2>
       <div>
         <h3>One server, and you like typing commands</h3>
-        <p>octoctl is all you need, and you can use it today.</p>
+        <p>OctoCtl is all you need, and you can use it today.</p>
       </div>
       <div>
         <h3>Several sites, or customers with their own repositories</h3>
-        <p>That is what octohost is for. It will use octoctl to render each deployment, so octoctl is the place to start.</p>
+        <p>That is what OctoHost is for. It will use OctoCtl to render each deployment, so OctoCtl is the place to start.</p>
       </div>
     </div>
   </section>
@@ -179,8 +179,8 @@ cd my-penpot &amp;&amp; octoctl up -d</code></pre></div>
 <footer>
   <div class="wrap">
     <p>OctoCompose is open source under the Apache License 2.0.</p>
-    <a href="https://octocompose.dev/octoctl/">octoctl docs</a>
-    <a href="https://octocompose.dev/octohost/">octohost docs</a>
+    <a href="https://octocompose.dev/octoctl/">OctoCtl docs</a>
+    <a href="https://octocompose.dev/octohost/">OctoHost docs</a>
     <a href="https://github.com/octocompose">GitHub</a>
   </div>
 </footer>

@@ -2,7 +2,7 @@
 @font-face { font-family: Roboto; src: url(fonts/roboto.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Roboto Mono"; src: url(fonts/roboto-mono.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
-/* Same palette as docs/stylesheets/extra.css in octoctl and octohost. */
+/* Same palette as docs/stylesheets/extra.css in octoctl and octohost, except for the lighter --mark. */
 :root {
   color-scheme: dark;
   --bg: #0a0e14;
@@ -12,7 +12,8 @@
   --line: #b3b1ad33;
   --blue: #4193b9;
   --link: #4193b9;
-  --mark: #ffb454;
+  --mark: #ffc078;
+  --mark-hover: #ffb454;
   --on-mark: #0a0e14;
 }
 
@@ -29,7 +30,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 1.5rem; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 4rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem/1.6 Roboto, sans-serif; }
 h1, h2, h3, p, ul, dl, dd, pre, figure, fieldset { margin: 0; padding: 0; }
 h1, h2, h3 { color: var(--strong); font-family: Gabarito, sans-serif; text-wrap: balance; }
@@ -40,15 +41,21 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 code, pre { font-family: "Roboto Mono", monospace; font-size: 0.9375rem; }
 :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
 
-.wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+/* --u is the root font size of the docs (Material for MkDocs), so both are equally wide: a 61u grid less its padding. */
+:root { --u: 1.25rem; }
+@media (min-width: 100em) { :root { --u: 1.375rem; } }
+@media (min-width: 125em) { :root { --u: 1.5rem; } }
+.wrap { width: min(60.6 * var(--u), 100% - 2.5rem); margin-inline: auto; }
 .lead { max-width: 38rem; font-size: 1.25rem; line-height: 1.5; }
 
-.top { border-bottom: 3px solid var(--blue); }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; padding-block: 0.875rem; }
-.brand { margin-right: auto; color: var(--strong); font: 700 1.375rem/1.4 Gabarito, sans-serif; text-decoration: none; }
-.top nav { display: flex; gap: 1.5rem; }
-.top nav a { padding-block: 0.375rem; color: var(--text); text-decoration: none; }
-.top nav a:hover { color: var(--strong); text-decoration: underline; }
+/* The same bar as in the docs (Material for MkDocs): its sizes in --u, and dark in both schemes. */
+.top { position: sticky; top: 0; z-index: 10; background: #0a0e14; border-bottom: calc(0.15 * var(--u)) solid var(--blue); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.top .bar { display: flex; align-items: center; max-width: calc(61 * var(--u)); height: calc(2.4 * var(--u)); margin-inline: auto; padding-inline: calc(0.8 * var(--u)); white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: calc(1.6 * var(--u)); margin-right: auto; color: #ffffff; font: 700 calc(0.9 * var(--u))/calc(2.4 * var(--u)) Gabarito, sans-serif; text-decoration: none; }
+.brand img { display: block; width: auto; height: calc(1.2 * var(--u)); }
+.top nav { display: flex; gap: calc(1.2 * var(--u)); font-size: calc(0.7 * var(--u)); }
+.top nav a { padding-block: 0.375rem; color: #b3b1ad; text-decoration: none; }
+.top nav a:hover { color: #ffffff; text-decoration: underline; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; padding-block: 4.5rem 5.5rem; }
@@ -72,7 +79,7 @@ code, pre { font-family: "Roboto Mono", monospace; font-size: 0.9375rem; }
 .hero:has(#podman:checked) .crate-podman { transform: scale(1.22) rotate(-5deg); }
 .hero:has(#incus:checked) .name-incus,
 .hero:has(#docker:checked) .name-docker,
-.hero:has(#podman:checked) .name-podman { background: #ffb454; }
+.hero:has(#podman:checked) .name-podman { background: #ffc078; }
 
 .engine legend { padding: 0; margin-bottom: 0.75rem; color: var(--strong); font-weight: 600; }
 .choices { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -107,7 +114,11 @@ code, pre { font-family: "Roboto Mono", monospace; font-size: 0.9375rem; }
 .snippet pre { overflow-x: auto; padding: 1rem 5.5rem 1rem 1.25rem; border-left: 4px solid var(--blue); background: var(--panel); color: var(--strong); line-height: 1.7; }
 .snippet button { position: absolute; top: 0.625rem; right: 0.625rem; padding: 0.25rem 0.625rem; border: 1px solid var(--line); border-radius: 0.25rem; background: var(--bg); color: var(--text); font: 500 0.875rem/1.5 Roboto, sans-serif; cursor: pointer; }
 .snippet button:hover { border-color: var(--blue); color: var(--strong); }
-.more { margin-top: 2.5rem; }
+.more { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+.button { min-width: 7.5rem; padding: 0.625rem 1.5rem; border: 2px solid var(--mark); border-radius: 0.375rem; color: var(--strong); font: 650 1.125rem/1.4 Gabarito, sans-serif; text-align: center; text-decoration: none; transition: background-color 0.15s, border-color 0.15s, color 0.15s; }
+.button:hover { border-color: var(--mark-hover); background: var(--mark-hover); color: var(--on-mark); }
+.button:active { translate: 0 1px; }
+.button:focus-visible { outline-color: var(--blue); }
 
 /* octohost */
 .status { max-width: 42rem; padding-left: 1.125rem; border-left: 4px solid var(--mark); color: var(--strong); }
@@ -153,6 +164,13 @@ footer p { margin-right: auto; }
   .files > div, .host, .starts, .which { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Keeps the bar on one line on phones. GitHub is in the footer too. */
+@media (max-width: 30rem) {
+  .brand { gap: calc(0.6 * var(--u)); }
+  .top nav { gap: 1rem; }
+  .top nav a:last-child { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .crate { transition: none; }
+  .crate, .button { transition: none; }
 }

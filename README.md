@@ -1,6 +1,6 @@
 # landingpage
 
-The page at <https://octocompose.dev/>, for octoctl and octohost.
+The page at <https://octocompose.dev/>, for OctoCtl and OctoHost.
 
 It is plain HTML and CSS with no build step. Serve the contents of `public/` at
 the root of the domain. Only `/` changes: `/octoctl/`, `/octohost/` and the
