@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OctoCompose - Compose on Incus, Podman or Docker</title>
+  <meta name="description" content="octoctl runs your compose.yaml on Incus, Podman or Docker, with signed charts and encrypted secrets. octohost will run many deployments from signed Git repositories.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0e14" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://octocompose.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OctoCompose">
+  <meta property="og:description" content="Run your compose.yaml on your engine, or run charts from Git.">
+  <meta property="og:url" content="https://octocompose.dev/">
+  <meta property="og:image" content="https://octocompose.dev/logo.png">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="logo.png" type="image/png" sizes="800x800">
+  <link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">OctoCompose</a>
+    <nav aria-label="Main">
+      <a href="#octoctl">octoctl</a>
+      <a href="#octohost">octohost</a>
+      <a href="https://github.com/octocompose">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>Run your compose.yaml on your engine, or run charts from Git.</h1>
+      <p class="lead">octoctl works with Incus, Podman and Docker. It checks the signature on every chart and keeps your secrets encrypted. octohost will do this for many machines.</p>
+      <p class="status">Not released yet. Both tools are still being built.</p>
+    </div>
+
+    <div class="juggler">
+      <img src="logo.svg" width="800" height="800" alt="The OctoCompose octopus, holding up three crates">
+      <!-- boxes.svg holds only the boxes of logo.svg, at the same place, so the chosen one can be lifted. -->
+      <label class="crate crate-incus" for="incus" aria-hidden="true"><img src="boxes.svg" alt=""></label>
+      <label class="crate crate-docker" for="docker" aria-hidden="true"><img src="boxes.svg" alt=""></label>
+      <label class="crate crate-podman" for="podman" aria-hidden="true"><img src="boxes.svg" alt=""></label>
+      <label class="crate-name name-incus" for="incus" aria-hidden="true">Incus</label>
+      <label class="crate-name name-docker" for="docker" aria-hidden="true">Docker</label>
+      <label class="crate-name name-podman" for="podman" aria-hidden="true">Podman</label>
+    </div>
+
+    <fieldset class="engine">
+      <legend>Run it on</legend>
+      <div class="choices">
+        <input type="radio" name="engine" id="incus" aria-label="Incus" checked><label for="incus">Incus</label>
+        <input type="radio" name="engine" id="podman" aria-label="Podman"><label for="podman">Podman</label>
+        <input type="radio" name="engine" id="docker" aria-label="Docker"><label for="docker">Docker</label>
+      </div>
+      <div class="result r-incus">
+        <p class="cmd"><code>octoctl -o incus up -d</code></p>
+        <p>Runs with <code>incus-compose</code>. Settings only for Incus go in <code>compose.incus.yaml</code>.</p>
+      </div>
+      <div class="result r-podman">
+        <p class="cmd"><code>octoctl -o podman up -d</code></p>
+        <p>Runs with <code>podman compose</code>. Settings only for Podman go in <code>compose.podman.yaml</code>.</p>
+      </div>
+      <div class="result r-docker">
+        <p class="cmd"><code>octoctl -o docker up -d</code></p>
+        <p>Runs with <code>docker compose</code>. Settings only for Docker go in <code>compose.docker.yaml</code>.</p>
+      </div>
+    </fieldset>
+  </section>
+
+  <section class="tool" id="octoctl">
+    <div class="wrap">
+      <div class="intro">
+        <h2>octoctl deploys one project</h2>
+        <p class="lead">Type the Compose commands you know: <code>up</code>, <code>logs -f</code>, <code>exec</code>, <code>down</code>. They go straight to your engine. Everything octoctl adds is a file in your project, and only <code>compose.yaml</code> is required.</p>
+      </div>
+
+      <dl class="files">
+        <div><dt>compose.yaml</dt><dd>Your file. It stays a plain Compose file.</dd></div>
+        <div><dt>compose.incus.yaml</dt><dd>Added on top when you run on Incus. Podman and Docker can have one too.</dd></div>
+        <div><dt>octocompose/sources/</dt><dd>The charts you use, pinned. Charts are Git repositories, and octoctl checks their SSH signatures.</dd></div>
+        <div><dt>octocompose/secrets/db.age</dt><dd>A secret, encrypted with age. SSH keys and hardware keys can open it.</dd></div>
+        <div><dt>octocompose/targets/prod@incus/</dt><dd>What is different in production, such as its own secrets.</dd></div>
+        <div class="made"><dt>builds/</dt><dd>What octoctl hands to the engine. Read it whenever you want to know what really runs.</dd></div>
+      </dl>
+
+      <div class="starts">
+        <div class="install">
+          <h3>Install octoctl</h3>
+          <p>The script checks the download and puts the binary in <code>~/.local/bin</code>.</p>
+          <div class="snippet"><pre tabindex="0"><code>curl -sSfL https://raw.githubusercontent.com/octocompose/octoctl/main/install.sh | sh -s -- -b ~/.local/bin</code></pre></div>
+        </div>
+        <div>
+          <h3>Use the compose.yaml you have</h3>
+          <p>Run this next to your file. octoctl finds the engine by itself.</p>
+          <div class="snippet"><pre tabindex="0"><code>octoctl up -d</code></pre></div>
+        </div>
+        <div>
+          <h3>Or start from a signed chart</h3>
+          <p>This sets up Penpot with its secrets. Leave out <code>--yes</code> to answer the questions yourself.</p>
+          <div class="snippet"><pre tabindex="0"><code>octoctl octo init octocompose.dev/v1/apps/penpot ./my-penpot --yes
+cd my-penpot &amp;&amp; octoctl up -d</code></pre></div>
+        </div>
+      </div>
+
+      <p class="more"><a href="https://octocompose.dev/octoctl/">Read the octoctl docs</a> or <a href="https://github.com/octocompose/charts">browse the charts</a>.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="octohost">
+    <div class="wrap">
+      <div class="intro">
+        <h2>octohost will run all of them</h2>
+        <p class="lead">From one machine at home to many sites around the world. You write in Git what should run and sign it with your SSH key. Every machine checks the signature before it uses the change.</p>
+        <p class="status">octohost does not exist yet. What you see here is its spec.</p>
+      </div>
+
+      <div class="host">
+        <div>
+          <h3>A tree of Git repositories</h3>
+          <ul class="tree">
+            <li><span class="tier"><b>root</b> everything<code>dns_servers 9.9.9.9</code></span>
+              <ul>
+                <li><span class="tier"><b>europe</b> region<code>dns_servers 10.1.0.53</code></span>
+                  <ul>
+                    <li><span class="tier"><b>eca</b> zone<code>ntp_servers 10.1.4.1</code></span>
+                      <ul>
+                        <li><span class="tier"><b>c1</b> cluster</span>
+                          <ul>
+                            <li><span class="tier app"><b>nextcloud</b><span>your application</span></span></li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li><span class="tier"><b>asia</b> region</span></li>
+              </ul>
+            </li>
+          </ul>
+          <p class="tree-note">Settings flow down, and the lowest one wins. Here <code>c1</code> gets its DNS server from <code>europe</code> and its time server from <code>eca</code>.</p>
+        </div>
+
+        <div>
+          <h3>What you do with it</h3>
+          <dl class="tasks">
+            <div><dt>Run an application</dt><dd>Push its repository and bind it to a cluster.</dd></div>
+            <div><dt>Change a setting for all of Europe</dt><dd>Commit one file to the <code>europe</code> repository.</dd></div>
+            <div><dt>Give another admin access</dt><dd>Sign one commit that adds their SSH key.</dd></div>
+            <div><dt>Take that access away</dt><dd>Sign one commit, and their open sessions end too.</dd></div>
+            <div><dt>Add a machine</dt><dd>Compare its fingerprints and approve it.</dd></div>
+            <div><dt>Leave</dt><dd>Clone your repositories and take them with you.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="more"><a href="https://octocompose.dev/octohost/">Read the octohost overview</a> or <a href="https://octocompose.dev/octohost/spec/">go through the spec</a>.</p>
+    </div>
+  </section>
+
+  <section class="tool">
+    <div class="wrap which">
+      <h2>Which one do you need?</h2>
+      <div>
+        <h3>One server, and you like typing commands</h3>
+        <p>octoctl is all you need, and you can use it today.</p>
+      </div>
+      <div>
+        <h3>Several sites, or customers with their own repositories</h3>
+        <p>That is what octohost is for. It will use octoctl to render each deployment, so octoctl is the place to start.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>OctoCompose is open source under the Apache License 2.0.</p>
+    <a href="https://octocompose.dev/octoctl/">octoctl docs</a>
+    <a href="https://octocompose.dev/octohost/">octohost docs</a>
+    <a href="https://github.com/octocompose">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  if (navigator.clipboard) {
+    for (const box of document.querySelectorAll(".snippet")) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "Copy";
+      button.setAttribute("aria-live", "polite");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(box.querySelector("code").textContent);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+        setTimeout(() => { button.textContent = "Copy"; }, 2000);
+      });
+      box.append(button);
+    }
+  }
+</script>
+</body>
+</html>
